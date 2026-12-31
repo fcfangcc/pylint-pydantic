@@ -87,7 +87,11 @@ def is_pydantic_config_class(node: ClassDef):
 
 def transform_pydantic_json(node: nodes.Subscript):
     if "Json" in node.value.as_string():
-        for inference in node.value.inferred():
+        try:
+            inferences = node.value.inferred()
+        except InferenceError:
+            return None
+        for inference in inferences:
             if isinstance(inference, ClassDef) and inference.is_subtype_of("pydantic.types.Json"):
                 new_subscript = astroid.extract_node(node.slice.as_string())
                 return new_subscript
