@@ -30,4 +30,4 @@ jobs:
         run: python setup.py develop
 
       - name: Test with pytest
-        run: pylint --rcfile=pylintrc --load-plugins pylint_pydantic tests/
+        run: pylint --rcfile=pylintrc --fail-on=F --load-plugins pylint_pydantic tests/
